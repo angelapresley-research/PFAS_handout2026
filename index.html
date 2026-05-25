@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fort Edward NY: A Small Town's Stand Against PFAS</title>
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+ :root {
+ --navy: #1c4f5e;
+ --teal: #2a7a8c;
+ --amber: #e8a020;
+ --light-bg: #eef5f7;
+ --border: #b8d4da;
+ --text: #1a1a1a;
+ --muted: #4a6570;
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+
+ body {
+ font-family: 'Source Sans 3', sans-serif;
+ font-size: 17px;
+ line-height: 1.7;
+ color: var(--text);
+ background: #fff;
+ max-width: 820px;
+ margin: 0 auto;
+ padding: 2rem 1.5rem 4rem;
+ }
+
+.doc-header {
+ border-top: 6px solid var(--navy);
+ padding-top: 2rem;
+ margin-bottom: 2.5rem;
+ }
+
+.org-tag {
+ font-size: 0.8rem;
+ font-weight: 700;
+ letter-spacing: 0.12em;
+ text-transform: uppercase;
+ color: var(--teal);
+ margin-bottom: 0.5rem;
+ }
+
+ h1 {
+ font-family: 'Merriweather', serif;
+ font-size: 2rem;
+ font-weight: 700;
+ color: var(--navy);
+ line-height: 1.3;
+ margin-bottom: 0.75rem;
+ }
+
+.subtitle {
+ font-size: 1.05rem;
+ color: var(--muted);
+ font-weight: 300;
+ border-left: 3px solid var(--amber);
+ padding-left: 0.85rem;
+ margin-bottom: 1.5rem;
+ }
+
+.meta {
+ font-size: 0.85rem;
+ color: var(--muted);
+ }
+
+ h2 {
+ font-family: 'Merriweather', serif;
+ font-size: 1.35rem;
+ color: var(--navy);
+ margin: 2.5rem 0 0.75rem;
+ padding-bottom: 0.4rem;
+ border-bottom: 2px solid var(--border);
+ }
+
+ h3 {
+ font-size: 1.05rem;
+ font-weight: 700;
+ color: var(--teal);
+ margin: 1.5rem 0 0.4rem;
+ }
+
+ p { margin-bottom: 0.9rem; }
+
+ ul {
+ margin: 0.4rem 0 0.9rem 1.4rem;
+ }
+
+ li { margin-bottom: 0.4rem; }
+
+.callout {
+ background: var(--light-bg);
+ border-left: 4px solid var(--teal);
+ padding: 1rem 1.2rem;
+ margin: 1.2rem 0;
+ border-radius: 0 4px 4px 0;
+ }
+
+.callout.warning {
+ border-left-color: var(--amber);
+ background: #fdf6ed;
+ }
+
+.callout p:last-child { margin-bottom: 0; }
+
+ blockquote {
+ font-family: 'Merriweather', serif;
+ font-style: italic;
+ font-size: 1rem;
+ color: var(--navy);
+ border-left: 4px solid var(--amber);
+ padding: 0.75rem 1.2rem;
+ margin: 1.5rem 0;
+ background: #fdf6ed;
+ border-radius: 0 4px 4px 0;
+ }
+
+ blockquote cite {
+ display: block;
+ font-style: normal;
+ font-size: 0.82rem;
+ color: var(--muted);
+ margin-top: 0.5rem;
+ font-family: 'Source Sans 3', sans-serif;
+ }
+
+.references {
+ margin-top: 3rem;
+ padding-top: 1.5rem;
+ border-top: 2px solid var(--border);
+ }
+
+.references h2 { margin-top: 0; }
+
+.ref-section-label {
+ font-size: 0.8rem;
+ font-weight: 700;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: var(--teal);
+ margin: 1.5rem 0 0.4rem;
+ }
+
+ ol.ref-list {
+ margin-left: 1.4rem;
+ font-size: 0.88rem;
+ line-height: 1.6;
+ color: var(--muted);
+ }
+
+ ol.ref-list li { margin-bottom: 0.6rem; }
+
+ ol.ref-list a {
+ color: var(--teal);
+ word-break: break-all;
+ }
+
+ sup a {
+ color: var(--teal);
+ font-weight: 600;
+ text-decoration: none;
+ font-size: 0.75rem;
+ }
+
+ sup a:hover { text-decoration: underline; }
+
+.timeline {
+ position: relative;
+ margin: 1.2rem 0 1.5rem 0.5rem;
+ padding-left: 1.5rem;
+ border-left: 3px solid var(--border);
+ }
+
+.timeline-item {
+ position: relative;
+ margin-bottom: 1rem;
+ }
+
+.timeline-item::before {
+ content: '';
+ position: absolute;
+ left: -1.85rem;
+ top: 0.45rem;
+ width: 10px;
+ height: 10px;
+ border-radius: 50%;
+ background: var(--teal);
+ border: 2px solid #fff;
+ box-shadow: 0 0 0 2px var(--teal);
+ }
+
+.timeline-date {
+ font-size: 0.8rem;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: var(--amber);
+ }
+
+.timeline-desc { font-size: 0.95rem; color: var(--text); }
+
+.lessons-grid {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 1.2rem;
+ margin: 1rem 0;
+ }
+
+ @media (max-width: 600px) {
+.lessons-grid { grid-template-columns: 1fr; }
+ h1 { font-size: 1.5rem; }
+ }
+
+.lesson-card {
+ background: var(--light-bg);
+ border-top: 3px solid var(--teal);
+ padding: 1rem;
+ border-radius: 0 0 4px 4px;
+ }
+
+.lesson-card h4 {
+ font-size: 0.92rem;
+ font-weight: 700;
+ color: var(--navy);
+ margin-bottom: 0.5rem;
+ }
+
+.lesson-card ul { font-size: 0.9rem; margin-left: 1.1rem; }
+
+.doc-footer {
+ margin-top: 3rem;
+ padding-top: 1rem;
+ border-top: 1px solid var(--border);
+ font-size: 0.82rem;
+ color: var(--muted);
+ }
+
+ a { color: var(--teal); }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+ <div class="org-tag">The Fort Stops PFAS &nbsp;·&nbsp; Fort Edward, NY</div>
+ <h1>Fort Edward NY: A Small Town's Stand Against PFAS</h1>
+ <p class="subtitle">A companion document to the conference poster presented at the PFAS National Conference</p>
+ <p class="meta">Prepared by Angela Presley, PhD &nbsp;·&nbsp; <a href="mailto:Angela.Presley@Dartmouth.edu">Angela.Presley@Dartmouth.edu</a> &nbsp;·&nbsp; Content summarized with the assistance of Claude (Anthropic) from the author's formal written objections submitted to the New York State Department of Environmental Conservation (NYSDEC), December 2024 – January 2026. Conflict of Interest: No relationships to disclose. PFAS National Conference provided partial travel support.</p>
+</div>
+
+
+<!-- ============================================================ -->
+<h2>1. Background: The Proposal and the Community</h2>
+
+<p>Fort Edward is a small, economically disadvantaged community in northeastern New York State, situated along the Hudson River near the Adirondack Park. The area carries a long legacy of industrial pollution, including three designated Superfund sites (NYSDEC site #s 5-58-001, 5-58-004, 5-58-018) and status as a designated Environmental Justice zone.</p>
+
+<p>In 2024, ESMI/Clean Earth (CE/ESMI), a subsidiary of Enviri Group recently under contract to be acquired by Veolia, applied for a Research, Development &amp; Demonstration (RD&amp;D) permit from the NYSDEC to process 5,000 tons of per- and polyfluoroalkyl substances (PFAS)-contaminated soil at their facility at 304 Towpath Lane, Fort Edward, NY 12828, using thermal desorption. The <a href="https://pages.cleanearthinc.com/new-york-ppp" target="_blank">permit application (#5-5330-00038/00027) and public participation materials</a> are available on the CE/ESMI public participation page.</p>
+
+<div class="callout warning">
+ <p><strong>Why this facility is problematic for this purpose:</strong> The rotary kiln at the CE/ESMI Fort Edward site was built in the early 1990s to remove petroleum products from soils. It was not designed or equipped for PFAS processing. The facility operates under permits that have been incrementally modified over the decades, expanding from petroleum to coal tars, polychlorinated biphenyls (PCBs), and paper sludge, without documented substantive upgrades to equipment, emission controls, or operating practices. The village's current land-use permit for the facility covers only petroleum soil recycling; CE/ESMI's attempt to expand into processing other contaminants, including PFAS, requires additional zoning approval, which the village's <a href="https://poststar.com/news/local/government-politics/article_593ddefe-b20a-4803-bdff-755461b2526a.html" target="_blank">Code Enforcement department determined in late 2025 had not been obtained</a>. No comprehensive environmental impact assessment has been conducted to account for this significant expansion in the scope and nature of materials processed at the site. The facility is located less than one mile from schools, parks, wetlands, and the Hudson River.</p>
+</div>
+
+<h3>The Corporate Context</h3>
+
+<p>In November 2025, CE/ESMI's parent company, Enviri, entered into a contract to <a href="https://investors.enviri.com/news-releases/news-release-details/enviri-corporation-announces-sale-clean-earth-veolia-304-billion/" target="_blank">sell Clean Earth to Veolia for approximately $3 billion</a>. Veolia's annual revenue was just over $51 billion in 2024. CE/ESMI's November/December 2025 <a href="https://investors.enviri.com/news-releases/news-release-details/clean-earth-introduces-resolvetm-pfas-services" target="_blank">investor relations presentation</a> explicitly projected approximately $1 billion per year in future revenue from the removal of PFAS from solid waste, and identified the Fort Edward facility as one of only three locations where this might occur, citing the "existing relationship and engagement with NYSDEC" from a 2018/2019 pilot study.</p>
+
+<p>The same investor presentation states that CE/ESMI's operating permit portfolio is "highly valuable and difficult to replicate; no new greenfield Treatment, Storage and Disposal Facility permits for ~30 years." This language reveals a deliberate corporate strategy: use legacy permits to expand into new, lucrative markets rather than seeking appropriate, purpose-built permitting. The Fort Edward RD&amp;D application is a direct expression of this strategy.</p>
+
+<blockquote>
+ "There is no upside for residents. If the test is successful, it will mean that our area will become the processing hub for unending truckloads of contaminated soil, with each one leaving trace amounts of compounding PFAS contamination in town. If the experiment fails, it will be because the processing was unable to completely destroy the PFAS, and has already resulted in dangerous emissions that threaten our health and environment."
+ <cite>— Angela Presley, quoted in the <a href="https://www.timesunion.com/news/article/fort-edward-group-tells-dec-reject-permits-pfas-21263114.php" target="_blank">Times Union</a>, January 2026</cite>
+</blockquote>
+
+
+<!-- ============================================================ -->
+<h2>2. The Science: Why Thermal Desorption of PFAS Is Not a Simple Solution</h2>
+
+<h3>What CE/ESMI Has Claimed</h3>
+
+<p>In a <a href="https://www.news10.com/news/washington-county/fort-edward-waste-management-company-seeking-permit-to-study-pfas/" target="_blank">June 2025 News10 report</a>, Enviri Executive David Dunlap described the process as having only two outputs: "clean soil and clean air." In CE/ESMI's <a href="https://pages.cleanearthinc.com/hubfs/Response%20to%20Questions%20-%20June%2018%20PIM.pdf" target="_blank">written responses to the June 18, 2025 public meeting</a>, a colleague compared the thermal desorption unit to a clothes dryer, suggesting that what exits the stack is only water vapor. These statements are inconsistent with the current scientific literature.</p>
+
+<h3>Products of Incomplete Destruction (PIDs)</h3>
+
+<p>The central scientific concern is the formation of Products of Incomplete Destruction or Combustion (PIDs/PICs): chemical byproducts that remain in the treated soil, accumulate in equipment, or are released as air emissions when PFAS compounds are not fully mineralized during thermal treatment.</p>
+
+<p>The traditional performance metric, Destruction Removal Efficiency (DRE), is insufficient to characterize this risk. The <a href="https://www.epa.gov/pfas/pfas-destruction-and-disposal-guidance" target="_blank">EPA's 2024 Interim Guidance on the Destruction and Disposal of PFAS</a> states that DRE "does not account for chemical reactions or transformations into new/different organic compounds (i.e., PICs). Because DRE does not account for chemical transformations, it is not an accurate indicator, by itself, of complete PFAS destruction." The same guidance cites research demonstrating that PIC formation can occur even when high DREs are measured at temperatures below 1,000°C.</p>
+
+<p>A <a href="https://www.gov.uk/government/publications/rapid-evidence-assessment-of-pfas-incineration-and-alternative-remediation-methods" target="_blank">September 2025 review by the UK Environment Agency</a> notes that inadequate analytical protocols risk producing false negatives and overestimating destruction efficiency, and that PFAS can be transported in both gas and particle phases, enabling long-range atmospheric transport. Critically, the review notes that volatile and semi-volatile PFAS that pass through air filtration systems "may then transform in the atmosphere into more persistent perfluoroalkyl acids (PFAAs)."</p>
+
+<p>A <a href="https://www.nature.com/articles/s43017-025-00755-x" target="_blank">January 2026 article in <em>Nature Reviews Earth &amp; Environment</em></a> by researchers from the Colorado School of Mines and North Carolina State University provides some of the most current evidence on this issue, stating that thermal destruction technologies "generally have high DREs (&gt;99.99%), but PIDs can still form, particularly at low temperatures or under suboptimal operating conditions. Because many thermal technologies produce large volumes of heated air and air emissions, their designs typically include tall stacks to release these emissions to higher elevations, promoting broader atmospheric dispersion."</p>
+
+<div class="callout">
+ <p><strong>Key principle:</strong> Matter cannot simply disappear. Enough PFAS to contaminate 5,000 tons of soil must go somewhere during processing, whether into the treated soil, process equipment, or stack emissions. The question is not whether residual PFAS exists, but where it ends up and in what form.</p>
+</div>
+
+<h3>The Fate of Fluorine: What Complete Analysis Requires</h3>
+
+<p>The <em>Nature Reviews</em> article referenced above emphasizes that gas-phase and aerosol-phase PIDs "can represent a substantial portion of fluorine in the fluorine mass balance of destruction processes. Once these PIDs are discharged to the atmosphere, they can be transported over large distances and returned to terrestrial and aquatic ecosystems via dry and wet deposition." Comprehensive fluorine mass balance accounting (tracking where all the fluorine goes, not just measuring what exits as known PFAS compounds) has not been demonstrated to be part of the proposed RD&amp;D protocol. The two current EPA draft methods for stack emissions testing, <a href="https://www.epa.gov/system/files/documents/2025-01/other-test-method-45-rev1-final-1-14-25.pdf" target="_blank">OTM-45</a> (covering approximately 50 semi-volatile and polar PFAS) and <a href="https://www.epa.gov/system/files/documents/2025-01/otm-50-release-1-r1.pdf" target="_blank">OTM-50</a> (covering volatile fluorinated compounds including PIDs), together represent the current state of the art, but both remain draft methods, not finalized standards, meaning the analytical framework for complete characterization of PFAS air emissions is still evolving.</p>
+
+<h3>The Prior Fort Edward Pilot Study Raises Additional Concerns</h3>
+
+<p>CE/ESMI conducted a prior pilot study of PFAS thermal desorption at the Fort Edward facility in 2018/2019, referenced in <a href="https://www.newmoa.org/wp-content/uploads/2024/08/MartinThermalOctober2024.pdf" target="_blank">a 2024 presentation by CE/ESMI's Rob Martin</a>. This study is cited in investor materials as evidence of feasibility. However, the pilot study failed to remove PFAS on the first attempt, the testing was not comprehensive, and crucially, no emissions monitoring was conducted during the pilot study. Touting this incomplete study as proof of safety is scientifically unjustified.</p>
+
+
+<!-- ============================================================ -->
+<h2>3. Public Health Implications</h2>
+
+<h3>What PFAS Does in the Body</h3>
+
+<p>A <a href="https://www.canada.ca/en/health-canada/services/chemical-substances/chemicals-management-plan/assessments/perfluoroalkyl-polyfluoroalkyl-substances.html" target="_blank">2024 Health Canada publication</a> summarizes that once absorbed, studied per- and polyfluoroalkyl acids (PFAAs) bind to serum protein albumin and other blood proteins, which serve as the primary transport mechanism within the body. The main organ systems identified as being affected include the liver, immune system, kidney, reproductive system, developmental processes, endocrine system (thyroid), nervous system, and metabolic function (lipids, glucose homeostasis, and body weight). Because PFAS is transported in the blood, it tends to accumulate in tissues with high perfusion rates. Animal evidence suggests significant health impacts at doses as small as 0.0004 mg/kg.</p>
+
+<h3>New York State PFAS Health Data</h3>
+
+<p>New York State's <a href="https://www.health.ny.gov/environmental/chemicals/chemicals_and_health/multisitepfasstudy.htm" target="_blank">Multi-site PFAS Health Study</a> is currently being conducted with residents from the Hoosick Falls and Newburgh areas, both communities with documented PFAS contamination. This NY study is part of a larger national multi-site trial coordinated by the CDC's Agency for Toxic Substances and Disease Registry. Intermediate analysis from that national trial, <a href="https://pubmed.ncbi.nlm.nih.gov/40570576/" target="_blank">published in 2025</a>, found that among 468 participants in the NY cohort, average serum levels of PFOA were higher than in any other state participating in the study (3.27 ng/mL), more than twice the national mean from the National Health and Nutrition Examination Survey data (1.41 ng/mL). These elevated serum levels are consistent with environmental PFAS exposure and underscore why introducing additional PFAS emission risk into the region is a serious public health concern.</p>
+
+<h3>Downstream Health Evidence: New Hampshire</h3>
+
+<p>A <a href="https://www.pnas.org/doi/10.1073/pnas.2509801122" target="_blank">December 2025 study published in <em>PNAS</em></a> found that mothers exposed to PFAS-contaminated water had a 191% higher risk of their newborns dying within the first year of life, compared to mothers whose water sources were not downstream from contaminated sites. Exposed mothers were also 168% more likely to give birth extremely prematurely (before 28 weeks of gestation) and 180% more likely to have babies with extremely low birth weights (under 2.2 lbs). While this study examined contamination via groundwater rather than atmospheric deposition, the pathway to water exposure is directly relevant to Fort Edward: PFAS released from stack emissions can deposit onto surrounding soil and waterways, where they migrate into groundwater, the same mechanism documented in the NH study. The NH findings illustrate what is at stake when PFAS reaches a community's water supply, and make a compelling case for preventing any new PFAS emission pathway into the region.</p>
+
+<div class="callout warning">
+ <p><strong>The Fort Edward context:</strong> Fort Edward sits on the Hudson River, a major waterway. PFAS contamination introduced via stack emissions or soil leaching could affect downstream communities for generations. The town has already borne disproportionate industrial burden; introducing additional PFAS exposure risk is incompatible with the principles of environmental justice.</p>
+</div>
+
+
+<!-- ============================================================ -->
+<h2>4. Regulatory and Environmental Justice Framework</h2>
+
+<p>New York State's <a href="https://www.dec.ny.gov/permits/65073.html" target="_blank">Environmental Justice and Cumulative Impact laws</a> require NYSDEC to weigh, as part of the permitting process, whether a proposed action would increase existing disproportionate pollution burden on disadvantaged communities, whether there is a reasonable alternative, and what benefits, if any, the project would offer that community. Fort Edward qualifies as a disadvantaged community under this framework, and the proposed RD&amp;D carries risk of harm, does not serve a direct local need, and alternatives exist.</p>
+
+<div class="callout">
+  <p><strong>Alternatives exist:</strong> Those alternatives include on-site treatment at the contamination source, or partnering with organizations that have purpose-built facilities and appropriate permitting. For example, TRS Group holds a <a href="https://www.thermalrs.com/2020/06/07/trs-group-patented-pfas-treatment/" target="_blank">US patent for in-situ thermal treatment of PFAS in soil</a> and has demonstrated the approach at active remediation sites including military installations, treating PFAS at the source rather than importing contaminated material into residential areas.</p>
+</div>
+
+<h3>Procedural Concerns</h3>
+
+<p>Community members have raised significant concerns about the public participation process. Both the December 2024 and June 2025 public meetings were organized and run by CE/ESMI, not by NYSDEC, meaning the company controlled the agenda, the format, and the flow of information presented to attendees.</p>
+
+<p>The December 2024 meeting was held virtually. Many residents had difficulty connecting or accessing the phone call-in comment system, reducing the number of community members who were able to participate. Attendees could not see the hosts, could not see how many others were attending, and could not read each other's comments in real time.</p>
+
+<p>The June 2025 meeting was held in person at a local high school. CE/ESMI representatives sat on an elevated stage, while community members who wished to speak were required to walk forward alone and address them from a podium, a format that was widely experienced as intimidating and that reinforced the power imbalance between the company and residents.</p>
+
+<p>Across both meetings, the following concerns were documented in formal written objections submitted to the NYSDEC:</p>
+
+<ul>
+  <li>Community members were restricted to two-to-three minute comment windows with no opportunity for follow-up questions.</li>
+  <li>Meeting hosts rephrased and summarized public questions in ways that diluted their substance, and skipped questions they did not wish to address.</li>
+  <li>Speakers who made favorable comments about the RD&amp;D at the June 2025 meeting were primarily remote participants from outside the community, several of whom had documented professional ties to CE/ESMI.</li>
+  <li>Community concerns raised at the December 2024 meeting were characterized by CE/ESMI as "myths" at the June 2025 meeting, framing that forecloses scientific inquiry and dismisses legitimate public health objections.</li>
+</ul>
+
+<p>These practices are inconsistent with meaningful community engagement and suggest that the public participation process functioned primarily as a platform for CE/ESMI's messaging rather than as genuine dialogue with affected residents.</p>
+
+<h3>Informed Consent as an Ethical Principle</h3>
+
+<p>The principle of informed consent, codified in frameworks such as the Belmont Report for human subjects research, holds that individuals must be able to choose whether they are participating in an experiment, with full understanding of the risks involved. While industrial permitting does not formally require community consent, the analogy is instructive: residents living within the potential emissions plume of an experimental industrial process have not agreed to bear its risks, and many are not fully aware of what those risks may be. This is particularly acute for vulnerable populations, who the Belmont Report recognizes as deserving additional protections.</p>
+
+
+<!-- ============================================================ -->
+<h2>5. Community Action: What Fort Edward Has Done</h2>
+
+<p>Residents organized before the first public participation meeting in December 2024, and have sustained an active campaign since. Key actions include:</p>
+
+<div class="timeline">
+ <div class="timeline-item">
+ <div class="timeline-date">Dec 2024</div>
+ <div class="timeline-desc">First virtual public participation meeting. Community members organized in advance, used social media to explain risks, and raised awareness widely. Formal written objections submitted.</div>
+ </div>
+ <div class="timeline-item">
+ <div class="timeline-date">Jan – May 2025</div>
+ <div class="timeline-desc">Ongoing community organizing between public meetings: flyers posted throughout the community, media interviews (newspaper, TV, radio), outreach to state lawmakers, and advocacy at local government meetings.</div>
+ </div>
+ <div class="timeline-item">
+ <div class="timeline-date">Jun 2025</div>
+ <div class="timeline-desc">Second public participation meeting, held in person at a local high school. Community packed the venue. Formal objections submitted to NYSDEC documenting scientific concerns and procedural issues with both meetings.</div>
+ </div>
+ <div class="timeline-item">
+ <div class="timeline-date">Feb 2026</div>
+ <div class="timeline-desc">NYSDEC public comment period closed (extended from original deadline at community request). NYSDEC received over 500 comments of concern from the public, including a <a href="https://www.timesunion.com/news/article/environmental-groups-oppose-cleanearth-pfas-21357049.php" target="_blank">letter written by Earthjustice with sign-ons from 77 organizations</a>. Comprehensive written objections submitted citing current scientific literature.</div>
+ </div>
+ <div class="timeline-item">
+ <div class="timeline-date">Apr 2026</div>
+ <div class="timeline-desc">Zoning Board of Appeals (ZBA) hearings began. Community petitioned the village to enforce zoning regulations applicable to the facility's proposed expansion.</div>
+ </div>
+ <div class="timeline-item">
+ <div class="timeline-date">Jun 2026</div>
+ <div class="timeline-desc">NYSDEC public hearing scheduled to decide whether the RD&amp;D permit will be approved. Fight is ongoing.</div>
+ </div>
+</div>
+
+<p>The community effort has been supported by The Fort Stops PFAS and the Clean Air Action Network, among other collaborating groups.</p>
+
+
+
+<!-- ============================================================ -->
+<h2>6. Media Coverage and Public Attention</h2>
+
+<p>The Fort Edward story has attracted sustained coverage from local, regional, and national outlets since late 2024, reflecting both the community's organized resistance and the broader significance of the issues at stake. Selected coverage is listed below.</p>
+
+<h3>Featured Coverage</h3>
+
+<p><a href="https://barnraisingmedia.com/small-towns-say-no-to-pfas-treatment-plant" target="_blank"><strong>Barn Raiser / Sara Foss, March 16, 2026:</strong> "Small Towns Say No to PFAS Treatment Plant"</a>: an in-depth, on-the-ground feature report by independent rural news outlet Barn Raiser. The piece profiles Fort Edward community members who organized against the proposal, situating their resistance within the town's decades-long history of industrial pollution and its proximity to Hoosick Falls. Among those featured are Shannon Gillis and Jessica Donnelly, two local science teachers, lifelong Fort Edward residents, and sisters who helped found The Fort Stops PFAS. As the article describes: "They worry that treating PFAS-polluted soil from throughout the Northeast in Fort Edward will produce emissions that contaminate their air, water and soil." The article was widely syndicated across regional outlets.</p>
+
+<p>WAMC Northeast Public Radio ran three separate stories on the Fort Edward fight. <a href="https://www.wamc.org/news/2026-02-13/fort-edward-residents-fighting-pfas-processing-permit" target="_blank">The first, by Aaron Shellow-Lavine on February 13, 2026,</a> covered community resistance as the public comment period was closing, featuring local farmer Mike Dickinson, who described smelling incompletely burned petroleum from the facility near his land and expressed concern about the plant's potential impact on his well water: "It's probably the same pool of water that's under that plant now, and to add to it rain, bringing the air toxins to the ground and eventually to the water source, it's all concerning." <a href="https://www.wamc.org/news/2026-04-15/fort-edward-soil-recycling-plant-appeals-village-citation-residents-pollution-concerns" target="_blank">A second piece on April 15, 2026</a> covered the ZBA appeal hearing and featured resident Amanda Durkee, who captured the community's frustration with the facility's expanding scope: "A facility should not be able to continually redefine the level of risk it brings into a community simply by invoking changing market demands. Our community is not a testing ground for evolving waste streams." <a href="https://www.wamc.org/news/2026-04-13/contaminated-soil-processing-plant-scrutiny-upstate-new-york" target="_blank">A third piece on April 13, 2026</a> featured Fort Stops PFAS organizer Jessica Donnelly's observation that the hearing would address "a lot of valid questions regarding the authority of local municipalities and does home-rule stand true in New York state." CE/ESMI declined to comment for the third story.</p>
+
+<p>Beyond traditional media, the community's story spread widely on social media. A post in the r/PFAS subreddit titled <a href="https://www.reddit.com/r/PFAS/comments/1q00m8s/help_our_small_town_fight_a_5000_ton_pfas_threat/" target="_blank">"Help our small town fight a 5,000 ton PFAS threat"</a> received over 24,000 views, demonstrating that the issues raised by Fort Edward resonate with a national and international audience concerned about PFAS. A <a href="https://sign.moveon.org/petitions/fort-edward-ny-code-determination-support" target="_blank">MoveOn.org petition supporting the village's code determination</a> against CE/ESMI's zoning appeal further reflects the organized grassroots opposition to the proposal.</p>
+
+<h3>Additional Coverage</h3>
+
+<ul>
+  <li><a href="https://poststar.com/news/local/concerns-over-pfas-contamination-boils-in-fort-edward/article_eddd2570-b3e0-11ef-bd2d-9b103d6a461f.html" target="_blank">Post-Star, December 7, 2024:</a> "Concerns over PFAS contamination boils in Fort Edward." First major local news coverage following the December 2024 public meeting.</li>
+  <li><a href="https://www.news10.com/video/fort-edward-holds-pfas-cleanup-proposal-meeting/10271459/" target="_blank">News10 ABC, December 5, 2024:</a> Video coverage of the first public participation meeting.</li>
+  <li><a href="https://www.glensfallschronicle.com/foes-cite-health-questions-vs-clean-earths-plan-to-test-treat-pfas-ft-edward/" target="_blank">Glens Falls Chronicle, January 22, 2026:</a> "Foes cite health questions vs. Clean Earth's plan to test-treat PFAS." Coverage of a Fort Stops PFAS community meeting ahead of the public comment deadline.</li>
+  <li><a href="https://www.timesunion.com/news/article/fort-edward-group-tells-dec-reject-permits-pfas-21263114.php" target="_blank">Times Union, January 2026:</a> "Fort Edward group tells DEC to reject permits for PFAS remediation test."</li>
+  <li><a href="https://www.timesunion.com/news/article/environmental-groups-oppose-cleanearth-pfas-21357049.php" target="_blank">Times Union, February 2026:</a> "Environmental groups oppose Clean Earth PFAS permit." Coverage of the Earthjustice letter and 77 organizational sign-ons.</li>
+  <li><a href="https://poststar.com/news/local/government-politics/article_6f889958-e3d2-11ef-93e1-fbc2ecace01e.html" target="_blank">Post-Star, March 2, 2026:</a> "Fort Edward NY hopes to pause PFAS activity." Coverage of the village moratorium proceedings.</li>
+  <li><a href="https://poststar.com/news/local/article_3a2f2c92-bd0f-479f-9857-ed6125c2bdc8.html" target="_blank">Post-Star, March 4, 2026:</a> "Five takeaways from the Clean Earth PFAS permit battle."</li>
+  <li><a href="https://poststar.com/news/local/government-politics/article_593ddefe-b20a-4803-bdff-755461b2526a.html" target="_blank">Post-Star, April 22, 2026:</a> "Fort Edward and Clean Earth clash over code decision." Coverage of the ZBA hearing and the village's code enforcement determination.</li>
+  <li><a href="https://sign.moveon.org/petitions/fort-edward-ny-code-determination-support" target="_blank">MoveOn.org petition:</a> "Fort Edward NY Code Determination Support." Community petition supporting the village's code determination against CE/ESMI's zoning appeal.</li>
+</ul>
+
+
+<!-- ============================================================ -->
+<div class="references">
+<h2>References &amp; Sources</h2>
+
+<p class="ref-section-label">Section 1: Background</p>
+<ol class="ref-list" start="1">
+ <li id="ref1">CE/ESMI Public Participation Page for RD&amp;D Permit #5-5330-00038/00027. <a href="https://pages.cleanearthinc.com/new-york-ppp" target="_blank">pages.cleanearthinc.com/new-york-ppp</a></li>
+ <li id="ref2">Enviri Corporation. Enviri Corporation Announces Sale of Clean Earth to Veolia for $3.04 Billion. November 21, 2025. <a href="https://investors.enviri.com/news-releases/news-release-details/enviri-corporation-announces-sale-clean-earth-veolia-304-billion/" target="_blank">investors.enviri.com: Enviri Announces Sale of Clean Earth</a></li>
+ <li id="ref3">Enviri Group. Clean Earth Introduces ReSolve&#x2122; PFAS Services. Investor News Release. <a href="https://investors.enviri.com/news-releases/news-release-details/clean-earth-introduces-resolvetm-pfas-services" target="_blank">investors.enviri.com: ReSolve PFAS Services</a></li>
+ <li id="ref4">Stiles N. Fort Edward group tells DEC to reject permits for PFAS remediation test. <em>Times Union.</em> January 2026. <a href="https://www.timesunion.com/news/article/fort-edward-group-tells-dec-reject-permits-pfas-21263114.php" target="_blank">timesunion.com: Fort Edward group tells DEC to reject permits</a></li>
+</ol>
+
+<p class="ref-section-label">Section 2: The Science</p>
+<ol class="ref-list" start="5">
+ <li id="ref5">News10 ABC. Fort Edward waste management company seeking permit to study PFAS. June 18, 2025. <a href="https://www.news10.com/news/washington-county/fort-edward-waste-management-company-seeking-permit-to-study-pfas/" target="_blank">news10.com: Fort Edward waste management company seeking permit</a></li>
+ <li id="ref6">CE/ESMI. Responses to June 18, 2025 Public Information Meeting Comments. <a href="https://pages.cleanearthinc.com/hubfs/Response%20to%20Questions%20-%20June%2018%20PIM.pdf" target="_blank">pages.cleanearthinc.com: Response to Questions, June 18 PIM</a></li>
+ <li id="ref7">U.S. Environmental Protection Agency. <em>Interim Guidance on the Destruction and Disposal of Perfluoroalkyl and Polyfluoroalkyl Substances and Materials Containing Perfluoroalkyl and Polyfluoroalkyl Substances.</em> 2024. <a href="https://www.epa.gov/pfas/pfas-destruction-and-disposal-guidance" target="_blank">epa.gov: PFAS Destruction and Disposal Guidance</a></li>
+ <li id="ref8">UK Environment Agency. Review of PFAS destruction technologies: fate and transport of products of incomplete destruction. September 2025. Citing: D'Ambro et al. (2021); Environment Agency (2023). <a href="https://www.gov.uk/government/publications/rapid-evidence-assessment-of-pfas-incineration-and-alternative-remediation-methods" target="_blank">gov.uk: Rapid Evidence Assessment of PFAS Incineration and Alternative Remediation Methods</a></li>
+ <li id="ref9">Higgins CP, et al. Air emissions during destruction of PFAS-containing materials. <em>Nature Reviews Earth &amp; Environment.</em> 2026;7:181-198. DOI: 10.1038/s43017-025-00755-x. <a href="https://www.nature.com/articles/s43017-025-00755-x" target="_blank">nature.com: Air emissions during destruction of PFAS-containing materials</a>. Press release: <a href="https://www.minesnewsroom.com/news/pfas-cleanup-airborne-byproducts" target="_blank">minesnewsroom.com: Beyond 99.99%: Why PFAS cleanup must account for airborne byproducts</a></li>
+ <li id="ref10">Martin R. Thermal Desorption for PFAS Remediation. Presentation to Northeast Conference on the Science of PFAS, October 2, 2024. <a href="https://www.newmoa.org/wp-content/uploads/2024/08/MartinThermalOctober2024.pdf" target="_blank">newmoa.org: Martin Thermal Desorption Presentation, Oct 2024</a></li>
+  <li id="ref11">U.S. Environmental Protection Agency. Other Test Method 45 (OTM-45): Sampling and Analysis of Semi-volatile PFAS from Stationary Sources. Revision 1, January 2025. <a href="https://www.epa.gov/system/files/documents/2025-01/other-test-method-45-rev1-final-1-14-25.pdf" target="_blank">epa.gov: OTM-45 Rev 1</a></li>
+  <li id="ref12">U.S. Environmental Protection Agency. Other Test Method 50 (OTM-50): Sampling and Analysis of Volatile Fluorinated Compounds from Stationary Sources. January 2025. <a href="https://www.epa.gov/system/files/documents/2025-01/otm-50-release-1-r1.pdf" target="_blank">epa.gov: OTM-50 Release 1</a></li>
+</ol>
+
+<p class="ref-section-label">Section 3: Public Health</p>
+<ol class="ref-list" start="13">
+ <li id="ref13">Health Canada. <em>Science Assessment of Per- and Polyfluoroalkyl Substances (PFAS).</em> 2024. Citing: Forsthuber et al. (2020). <a href="https://www.canada.ca/en/health-canada/services/chemical-substances/chemicals-management-plan/assessments/perfluoroalkyl-polyfluoroalkyl-substances.html" target="_blank">canada.ca: Health Canada PFAS Science Assessment</a></li>
+ <li id="ref14">Pavuk M, et al. Multi-site study of communities with PFAS-contaminated drinking water: Methods, demographics, and PFAS serum concentrations. <em>Environment International.</em> 2025 Aug;202:109589. DOI: 10.1016/j.envint.2025.109589. <a href="https://pubmed.ncbi.nlm.nih.gov/40570576/" target="_blank">pubmed.ncbi.nlm.nih.gov/40570576</a></li>
+ <li id="ref15">Beluja R, et al. (University of Arizona). PFAS-contaminated drinking water harms infants. <em>Proceedings of the National Academy of Sciences.</em> December 8, 2025. DOI: 10.1073/pnas.2509801122. <a href="https://www.pnas.org/doi/10.1073/pnas.2509801122" target="_blank">pnas.org/doi/10.1073/pnas.2509801122</a></li>
+ <li id="ref16">U.S. Environmental Protection Agency. Per- and Polyfluoroalkyl Substances (PFAS) and Drinking Water. <a href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas" target="_blank">epa.gov: PFAS and Drinking Water</a></li>
+</ol>
+
+<p class="ref-section-label">Section 4: Regulatory Framework</p>
+<ol class="ref-list" start="17">
+ <li id="ref17">New York State Department of Environmental Conservation. Environmental Justice and Cumulative Impacts. <a href="https://www.dec.ny.gov/permits/65073.html" target="_blank">dec.ny.gov: Environmental Justice</a></li>
+</ol>
+
+<p class="ref-section-label">Section 5: Community Action</p>
+<ol class="ref-list" start="18">
+ <li id="ref18">Stiles N. Environmental groups oppose Clean Earth PFAS permit in Fort Edward. <em>Times Union.</em> February 2026. <a href="https://www.timesunion.com/news/article/environmental-groups-oppose-cleanearth-pfas-21357049.php" target="_blank">timesunion.com: Environmental groups oppose Clean Earth PFAS permit</a></li>
+</ol>
+
+<p class="ref-section-label">Section 6: Media Coverage</p>
+<ol class="ref-list" start="19">
+  <li id="ref19">Foss S. Small Towns Say No to PFAS Treatment Plant. <em>Barn Raiser.</em> March 16, 2026. <a href="https://barnraisingmedia.com/small-towns-say-no-to-pfas-treatment-plant" target="_blank">barnraisingmedia.com: Small Towns Say No to PFAS Treatment Plant</a></li>
+  <li id="ref20">Shellow-Lavine A. Fort Edward residents fighting PFAS processing permit. <em>WAMC Northeast Public Radio.</em> February 13, 2026. <a href="https://www.wamc.org/news/2026-02-13/fort-edward-residents-fighting-pfas-processing-permit" target="_blank">wamc.org: Fort Edward residents fighting PFAS processing permit</a></li>
+  <li id="ref21">Shellow-Lavine A. Fort Edward soil recycling plant appeals village citation over resident's pollution concerns. <em>WAMC Northeast Public Radio.</em> April 15, 2026. <a href="https://www.wamc.org/news/2026-04-15/fort-edward-soil-recycling-plant-appeals-village-citation-residents-pollution-concerns" target="_blank">wamc.org: Fort Edward soil recycling plant appeals village citation</a></li>
+  <li id="ref22">Shellow-Lavine A. Upstate New York soil processing plant faces scrutiny. <em>WAMC Northeast Public Radio.</em> April 13, 2026. <a href="https://www.wamc.org/news/2026-04-13/contaminated-soil-processing-plant-scrutiny-upstate-new-york" target="_blank">wamc.org: Upstate New York soil processing plant faces scrutiny</a></li>
+  <li id="ref23">Post-Star. Concerns over PFAS contamination boils in Fort Edward. December 7, 2024. <a href="https://poststar.com/news/local/concerns-over-pfas-contamination-boils-in-fort-edward/article_eddd2570-b3e0-11ef-bd2d-9b103d6a461f.html" target="_blank">poststar.com: Concerns over PFAS contamination boils in Fort Edward</a></li>
+  <li id="ref24">News10 ABC. Fort Edward holds PFAS cleanup proposal meeting. December 5, 2024. <a href="https://www.news10.com/video/fort-edward-holds-pfas-cleanup-proposal-meeting/10271459/" target="_blank">news10.com: Fort Edward holds PFAS cleanup proposal meeting (video)</a></li>
+  <li id="ref25">Glens Falls Chronicle. Foes cite health questions vs. Clean Earth's plan to test-treat PFAS, Fort Edward. January 22, 2026. <a href="https://www.glensfallschronicle.com/foes-cite-health-questions-vs-clean-earths-plan-to-test-treat-pfas-ft-edward/" target="_blank">glensfallschronicle.com: Foes cite health questions vs. Clean Earth's plan</a></li>
+  <li id="ref26">Stiles N. Fort Edward group tells DEC to reject permits for PFAS remediation test. <em>Times Union.</em> January 2026. <a href="https://www.timesunion.com/news/article/fort-edward-group-tells-dec-reject-permits-pfas-21263114.php" target="_blank">timesunion.com: Fort Edward group tells DEC to reject permits</a></li>
+  <li id="ref27">Post-Star. Fort Edward NY hopes to pause PFAS activity. March 2, 2026. <a href="https://poststar.com/news/local/government-politics/article_6f889958-e3d2-11ef-93e1-fbc2ecace01e.html" target="_blank">poststar.com: Fort Edward NY hopes to pause PFAS activity</a></li>
+  <li id="ref28">Post-Star. Five takeaways from the Clean Earth PFAS permit battle. March 4, 2026. <a href="https://poststar.com/news/local/article_3a2f2c92-bd0f-479f-9857-ed6125c2bdc8.html" target="_blank">poststar.com: Five takeaways from the Clean Earth PFAS permit battle</a></li>
+  <li id="ref29">Post-Star. Fort Edward and Clean Earth clash over code decision. April 22, 2026. <a href="https://poststar.com/news/local/government-politics/article_593ddefe-b20a-4803-bdff-755461b2526a.html" target="_blank">poststar.com: Fort Edward and Clean Earth clash over code decision</a></li>
+  <li id="ref30">The Fort Stops PFAS. Help our small town fight a 5,000 ton PFAS threat. Reddit r/PFAS. <a href="https://www.reddit.com/r/PFAS/comments/1q00m8s/help_our_small_town_fight_a_5000_ton_pfas_threat/" target="_blank">reddit.com/r/PFAS: Help our small town fight a 5,000 ton PFAS threat</a> (24,000+ views)</li>
+  <li id="ref31">The Fort Stops PFAS. Fort Edward NY Code Determination Support. MoveOn.org petition. <a href="https://sign.moveon.org/petitions/fort-edward-ny-code-determination-support" target="_blank">sign.moveon.org: Fort Edward NY Code Determination Support</a></li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2>Appendix: Lessons for Other Potentially Impacted Communities</h2>
+
+<div class="lessons-grid">
+ <div class="lesson-card">
+ <h4>🔬 Environmental: Know the Science</h4>
+ <ul>
+ <li>PFAS remediation is necessary, but methods that cannot account for the full fate of the fluorine are potentially dangerous.</li>
+ <li>Demand real-time air and water monitoring as a non-negotiable component of any remediation process.</li>
+ <li>DRE statistics alone are not sufficient evidence of safety. Ask for full fluorine mass balance data.</li>
+ <li>Short-chain PFAS and PIDs from heat treatment can be harder to detect and more mobile than parent compounds.</li>
+ </ul>
+ </div>
+ <div class="lesson-card">
+ <h4>🏥 Public Health: First, Do No Harm</h4>
+ <ul>
+ <li>Informed consent is an ethical requirement. Residents of a surrounding community have not consented to be subjects of an industrial experiment.</li>
+ <li>NIMBY objections are not irrational; they are a legitimate public health response when the science does not support safety claims.</li>
+ <li>Greenwashed messaging can obscure the disclosure of real risks. Scrutinize claims carefully.</li>
+ <li>The <a href="https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas" target="_blank">EPA has set maximum contaminant levels (MCLs) for certain PFAS in drinking water</a>, but no level of exposure has been determined to be without risk. The precautionary principle applies.</li>
+ </ul>
+ </div>
+ <div class="lesson-card">
+ <h4>⚖️ Socioeconomics: Follow the Money</h4>
+ <ul>
+ <li>Centralized processing facilities benefit the corporation through scale efficiencies and harm communities through concentrated exposure.</li>
+ <li>Importing PFAS-contaminated material concentrates contamination in host communities through multiple deposition pathways.</li>
+ <li>Watch for "Beneficial Use" designations for processed soil, as regulation varies by state and processed material may still contain unknown levels of residual contamination.</li>
+ <li>Facilities are often sited in low-income areas precisely because those communities have fewer resources to resist.</li>
+ </ul>
+ </div>
+ <div class="lesson-card">
+ <h4>📢 Advocacy: Build Your Coalition Early</h4>
+ <ul>
+ <li>Organize before the first public meeting; don't let the company set the narrative.</li>
+ <li>Document everything in writing and submit formal comments for the record.</li>
+ <li>Engage local government (zoning, code enforcement) as well as state regulators.</li>
+ <li>Connect with environmental justice and clean air organizations who have experience with these fights.</li>
+ <li>Media attention matters: local press, social media, and conference presentations all contribute to accountability.</li>
+ </ul>
+ </div>
+</div>
+
+
+<div class="doc-footer">
+ <p>This document was prepared as a companion handout to a poster presented at the PFAS National Conference. For questions or to connect with The Fort Stops PFAS community group, contact: <a href="mailto:Angela.Presley@Dartmouth.edu">Angela.Presley@Dartmouth.edu</a></p>
+ <p style="margin-top:0.4rem;">Primary source documents, including formal written objections submitted to the NYSDEC in December 2024, June 2025, and January 2026, are available upon request.</p>
+ <p style="margin-top:0.4rem;">To submit public comments to NYSDEC: <a href="mailto:dec.sm.ESMI@dec.ny.gov">dec.sm.ESMI@dec.ny.gov</a> &nbsp;|&nbsp; Mail: NYSDEC, 232 Golf Course Rd, Warrensburg, NY 12885, Attn: Beth Magee</p>
+</div>
+
+</body>
+</html>
